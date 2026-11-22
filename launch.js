@@ -192,14 +192,32 @@ const flagArtwork = {
   fr:'<rect width="60" height="40" fill="#ed2939"/><rect width="40" height="40" fill="#fff"/><rect width="20" height="40" fill="#002395"/>',
   nl:'<rect width="60" height="40" fill="#21468b"/><rect width="60" height="26.67" fill="#fff"/><rect width="60" height="13.33" fill="#ae1c28"/>'
 };
+const siteLanguages = ['en','es','de','fr','nl', ...nordicLanguages];
+const nordicFlag = (background, cross, border) =>
+  '<rect width="60" height="40" fill="' + background + '"/>' +
+  (border ? '<path d="M20 0V40M0 20H60" stroke="' + border + '" stroke-width="10"/>' : '') +
+  '<path d="M20 0V40M0 20H60" stroke="' + cross + '" stroke-width="5"/>';
+Object.assign(flagArtwork, {
+  is: nordicFlag('#02529c', '#dc1e35', '#fff'),
+  nb: nordicFlag('#ba0c2f', '#00205b', '#fff'),
+  sv: nordicFlag('#006aa7', '#fecc02')
+});
+for (const [table, rows] of [[ingredientCopy,nordicIngredients],[menuCopy,nordicMenu]]) {
+  const lookup = Object.fromEntries(rows.map(([key,...values]) => [key,values]));
+  for (const [key, values] of Object.entries(table)) {
+    values.push(...(lookup[key] || nordicLanguages.map(() => values[0])));
+  }
+}
+[...cocktails,...spritz].forEach((drink,i) => drink[2].push(...nordicNotes[i]));
+
 const countryFlag = language => `<svg class="country-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">${flagArtwork[language]}</svg>`;
 function updateLaunch(language) {
-  const i = ['en','es','de','fr','nl'].indexOf(language);
+  const i = siteLanguages.indexOf(language);
   const t = key => menuCopy[key][i];
   document.querySelectorAll('[data-flag]').forEach(el => {el.innerHTML = countryFlag(language);});
   const root = document.getElementById('full-menu');
   if (!root) return;
-  const euro = value => new Intl.NumberFormat({en:'en-GB',es:'es-ES',de:'de-DE',fr:'fr-FR',nl:'nl-NL'}[language],{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits: value % 1 ? 2 : 0}).format(value);
+  const euro = value => new Intl.NumberFormat({en:'en-GB',es:'es-ES',de:'de-DE',fr:'fr-FR',nl:'nl-NL',is:'is-IS',nb:'nb-NO',sv:'sv-SE'}[language],{style:'currency',currency:'EUR',maximumFractionDigits:2,minimumFractionDigits: value % 1 ? 2 : 0}).format(value);
   const row = (name,price) => `<li><span>${name}</span><strong>${euro(price)}</strong></li>`;
   const drinkCards = (list,price) => list.map(([name,keys,notes])=>`<article class="menu-drink"><div class="drink-heading"><h3>${name}</h3><strong>${euro(price)}</strong></div><p>${notes[i]}</p><p class="ingredients"><span>${t('ingredients')}:</span> ${keys.split(' ').map(key=>ingredientCopy[key][i]).join(', ')}.</p></article>`).join('');
   const listBlock = (key,rows) => `<section class="drink-list card" id="${key}"><h3>${t(key)}</h3><ul>${rows}</ul></section>`;

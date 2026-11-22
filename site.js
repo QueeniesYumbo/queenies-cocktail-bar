@@ -478,6 +478,9 @@ for (const [source, values] of Object.entries(launchCopy)) {
   ['es','de','fr','nl'].forEach((lang, i) => { translations[lang][source] = values[i]; });
 }
 translatedTitles['Gallery | Queenie’s'] = {es:'Galería | Queenie’s',de:'Galerie | Queenie’s',fr:'Galerie | Queenie’s',nl:'Galerij | Queenie’s'};
+nordicLanguages.forEach((lang, i) => {
+  translations[lang] = Object.fromEntries(nordicSite.map(([source,...values]) => [source,values[i].trim()]));
+});
 const originalTitle = document.title;
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const originalDescription = descriptionMeta?.getAttribute('content') || '';
@@ -507,7 +510,7 @@ function translateValue(value, language) {
 }
 
 function applyLanguage(language) {
-  const selectedLanguage = ['en', 'es', 'de', 'fr', 'nl'].includes(language) ? language : 'en';
+  const selectedLanguage = siteLanguages.includes(language) ? language : 'en';
   document.documentElement.lang = selectedLanguage;
   updateLaunch(selectedLanguage);
 
