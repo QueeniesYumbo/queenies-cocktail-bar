@@ -539,6 +539,110 @@ for (const [source, ...values] of weeklyHoursCopy) {
 document.querySelectorAll("[data-expires]").forEach(notice => {
   if (Date.now() >= Date.parse(notice.dataset.expires)) notice.hidden = true;
 });
+for (const [source, ...values] of [
+  [
+    "Upcoming events",
+    "Próximos eventos",
+    "Kommende Veranstaltungen",
+    "Événements à venir",
+    "Komende evenementen",
+    "Viðburðir fram undan",
+    "Kommende arrangementer",
+    "Kommande evenemang"
+  ],
+  [
+    "Kylie & Madonna Night",
+    "Noche de Kylie y Madonna",
+    "Kylie & Madonna Abend",
+    "Soirée Kylie et Madonna",
+    "Kylie & Madonna-avond",
+    "Kylie og Madonna kvöld",
+    "Kylie og Madonna-kveld",
+    "Kylie och Madonna-kväll"
+  ],
+  [
+    "Thursday 3 December 2026 · 6pm–midnight",
+    "Jueves 3 de diciembre de 2026 · 18:00–medianoche",
+    "Donnerstag, 3. Dezember 2026 · 18 Uhr bis Mitternacht",
+    "Jeudi 3 décembre 2026 · 18 h à minuit",
+    "Donderdag 3 december 2026 · 18.00 uur tot middernacht",
+    "Fimmtudagur 3. desember 2026 · kl. 18 til miðnættis",
+    "Torsdag 3. desember 2026 · kl. 18 til midnatt",
+    "Torsdag 3 december 2026 · kl. 18 till midnatt"
+  ],
+  [
+    "A tribute night with iconic hits, music videos and themed cocktails.",
+    "Noche tributo con grandes éxitos, videoclips y cócteles temáticos.",
+    "Ein Tribute-Abend mit großen Hits, Musikvideos und passenden Cocktails.",
+    "Une soirée hommage avec des tubes, des clips et des cocktails à thème.",
+    "Een tributeavond met grote hits, videoclips en themacocktails.",
+    "Heiðurskvöld með þekktum smellum, tónlistarmyndböndum og þemakokteilum.",
+    "En hyllestkveld med store hits, musikkvideoer og temacocktailer.",
+    "En hyllningskväll med stora hits, musikvideor och temacocktails."
+  ],
+  [
+    "Ultimate Quiz Evening",
+    "Gran noche de concurso",
+    "Der große Quizabend",
+    "Grande soirée quiz",
+    "Grote quizavond",
+    "Stóra spurningakvöldið",
+    "Den store quizkvelden",
+    "Stora quizkvällen"
+  ],
+  [
+    "Monday 21 December 2026 · 8.30pm (seated by 8pm)",
+    "Lunes 21 de diciembre de 2026 · 20:30 (toma asiento antes de las 20:00)",
+    "Montag, 21. Dezember 2026 · 20:30 Uhr (bitte bis 20 Uhr Platz nehmen)",
+    "Lundi 21 décembre 2026 · 20 h 30 (installez-vous avant 20 h)",
+    "Maandag 21 december 2026 · 20.30 uur (neem vóór 20.00 uur plaats)",
+    "Mánudagur 21. desember 2026 · kl. 20:30 (verið sest fyrir kl. 20)",
+    "Mandag 21. desember 2026 · kl. 20.30 (vær på plass innen kl. 20)",
+    "Måndag 21 december 2026 · kl. 20.30 (sitt ner senast kl. 20)"
+  ],
+  [
+    "Hosted by Phylis: team quiz (1–4 players), individual music bingo and Open the Box. Free entry with a minimum purchase of one drink per person. Win shots, cocktails and bottles of cava.",
+    "Con Phylis: concurso por equipos (1–4 personas), bingo musical individual y Open the Box. Entrada gratuita con una consumición mínima por persona. Premios: chupitos, cócteles y botellas de cava.",
+    "Mit Phylis: Teamquiz (1–4 Personen), Musikbingo für Einzelspieler und Open the Box. Eintritt frei bei mindestens einem Getränk pro Person. Zu gewinnen: Shots, Cocktails und Flaschen Cava.",
+    "Avec Phylis : quiz par équipes (1 à 4 personnes), bingo musical individuel et Open the Box. Entrée gratuite avec une consommation minimum par personne. À gagner : shots, cocktails et bouteilles de cava.",
+    "Met Phylis: teamquiz (1–4 spelers), individuele muziekbingo en Open the Box. Gratis toegang bij aankoop van minimaal één drankje per persoon. Win shots, cocktails en flessen cava.",
+    "Phylis stýrir liðakeppni (1–4 í liði), einstaklingsbingói með tónlist og Open the Box. Ókeypis aðgangur gegn kaupum á minnst einum drykk á mann. Verðlaun: skot, kokteilar og cavaflöskur.",
+    "Med Phylis: lagquiz (1–4 spillere), individuell musikkbingo og Open the Box. Gratis inngang ved kjøp av minst én drikke per person. Vinn shots, cocktailer og flasker med cava.",
+    "Med Phylis: lagquiz (1–4 spelare), individuell musikbingo och Open the Box. Fri entré vid köp av minst en dryck per person. Vinn shots, cocktails och flaskor med cava."
+  ],
+  [
+    "New Year’s Eve",
+    "Nochevieja",
+    "Silvester",
+    "Réveillon du Nouvel An",
+    "Oudjaarsavond",
+    "Gamlárskvöld",
+    "Nyttårsaften",
+    "Nyårsafton"
+  ],
+  [
+    "Thursday 31 December 2026 · 7pm–2am",
+    "Jueves 31 de diciembre de 2026 · 19:00–02:00",
+    "Donnerstag, 31. Dezember 2026 · 19–2 Uhr",
+    "Jeudi 31 décembre 2026 · 19 h–2 h",
+    "Donderdag 31 december 2026 · 19.00–02.00 uur",
+    "Fimmtudagur 31. desember 2026 · kl. 19–02",
+    "Torsdag 31. desember 2026 · kl. 19–02",
+    "Torsdag 31 december 2026 · kl. 19–02"
+  ],
+  [
+    "See in 2027 with a midnight countdown and views over Yumbo Square. Free entry, no reservation needed. Collect a wristband with your first drink before 10pm to claim a complimentary glass of cava.",
+    "Da la bienvenida a 2027 con la cuenta atrás de medianoche y vistas a la plaza del Yumbo. Entrada gratuita, sin reserva. Recoge tu pulsera con tu primera consumición antes de las 22:00 para recibir una copa de cava de cortesía.",
+    "Begrüße 2027 mit dem Countdown um Mitternacht und Blick auf den Yumbo-Platz. Eintritt frei, keine Reservierung nötig. Hol dir bis 22 Uhr mit deinem ersten Getränk ein Armband für ein kostenloses Glas Cava.",
+    "Accueillez 2027 avec le compte à rebours de minuit et une vue sur la place du Yumbo. Entrée gratuite, sans réservation. Prenez votre bracelet avec votre première consommation avant 22 h pour recevoir une coupe de cava offerte.",
+    "Verwelkom 2027 met de aftelling om middernacht en uitzicht op het Yumboplein. Gratis toegang, reserveren is niet nodig. Haal vóór 22.00 uur bij je eerste drankje een polsbandje voor een gratis glas cava.",
+    "Fagnaðu 2027 með niðurtalningu á miðnætti og útsýni yfir Yumbo-torgið. Ókeypis aðgangur, engin bókun nauðsynleg. Fáðu armband með fyrsta drykknum fyrir kl. 22 til að fá ókeypis cava-glas.",
+    "Ønsk 2027 velkommen med nedtelling ved midnatt og utsikt over Yumbo-torget. Gratis inngang, ingen reservasjon nødvendig. Hent armbånd med din første drikke før kl. 22 for å få et gratis glass cava.",
+    "Välkomna 2027 med nedräkning vid midnatt och utsikt över Yumbotorget. Fri entré, ingen bokning behövs. Hämta ett armband med din första dryck före kl. 22 för att få ett glas cava utan kostnad."
+  ]
+]) {
+  siteLanguages.slice(1).forEach((language, i) => { translations[language][source] = values[i]; });
+}
 const originalTitle = document.title;
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const originalDescription = descriptionMeta?.getAttribute('content') || '';
