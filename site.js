@@ -643,6 +643,18 @@ for (const [source, ...values] of [
 ]) {
   siteLanguages.slice(1).forEach((language, i) => { translations[language][source] = values[i]; });
 }
+for (const [language, copy] of Object.entries({
+  es: ['Cócteles preparados con esmero, servicio relajado y entretenimiento que une a la gente.'],
+  de: ['Sorgfältig gemixte Cocktails, entspannter Service und Unterhaltung, die Menschen zusammenbringt.'],
+  fr: ['Des cocktails soignés, un service détendu et des animations qui rassemblent.'],
+  nl: ['Zorgvuldig gemaakte cocktails, ontspannen service en entertainment dat mensen samenbrengt.'],
+  is: ['Vandaðir kokteilar, afslöppuð þjónusta og skemmtun sem sameinar fólk.', 'Á döfinni'],
+  nb: ['Gjennomtenkte cocktailer, avslappet service og underholdning som samler folk.', 'Hva skjer'],
+  sv: ['Välgjorda cocktails, avslappnad service och underhållning som för människor samman.', 'Det händer']
+})) {
+  translations[language]['Thoughtful cocktails, relaxed service and entertainment that brings people together.'] = copy[0];
+  if (copy[1]) translations[language]['What’s on'] = copy[1];
+}
 const originalTitle = document.title;
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const originalDescription = descriptionMeta?.getAttribute('content') || '';
