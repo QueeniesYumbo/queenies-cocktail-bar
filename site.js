@@ -481,6 +481,64 @@ translatedTitles['Gallery | Queenie’s'] = {es:'Galería | Queenie’s',de:'Gal
 nordicLanguages.forEach((lang, i) => {
   translations[lang] = Object.fromEntries(nordicSite.map(([source,...values]) => [source,values[i].trim()]));
 });
+const weeklyHoursCopy = [
+  [
+    "Opening hours",
+    "Horario",
+    "Öffnungszeiten",
+    "Horaires",
+    "Openingstijden",
+    "Opnunartími",
+    "Åpningstider",
+    "Öppettider"
+  ],
+  [
+    "Open every day, 6pm to midnight",
+    "Abierto todos los días de 18:00 a medianoche",
+    "Täglich von 18 Uhr bis Mitternacht geöffnet",
+    "Ouvert tous les jours de 18 h à minuit",
+    "Elke dag open van 18.00 uur tot middernacht",
+    "Opið alla daga frá kl. 18 til miðnættis",
+    "Åpent hver dag fra kl. 18 til midnatt",
+    "Öppet varje dag från kl. 18 till midnatt"
+  ],
+  [
+    "30 November–6 December 2026 only",
+    "Solo del 30 de noviembre al 6 de diciembre de 2026",
+    "Nur vom 30. November bis 6. Dezember 2026",
+    "Du 30 novembre au 6 décembre 2026 uniquement",
+    "Alleen van 30 november t/m 6 december 2026",
+    "Aðeins 30. nóvember til 6. desember 2026",
+    "Gjelder kun 30. november til 6. desember 2026",
+    "Gäller endast 30 november till 6 december 2026"
+  ],
+  [
+    "Find us in the corner of the Yumbo: take the slope down from the end of the mini-golf or up between Na Und and Wunderbar.",
+    "Estamos en una esquina del Yumbo: baja por la rampa al final del minigolf o sube por la rampa entre Na Und y Wunderbar.",
+    "Du findest uns in einer Ecke des Yumbo: Geh die Rampe am Ende der Minigolfanlage hinunter oder zwischen Na Und und Wunderbar hinauf.",
+    "Retrouvez-nous dans un coin du Yumbo : descendez la rampe au bout du minigolf ou remontez celle entre Na Und et Wunderbar.",
+    "Je vindt ons in de hoek van het Yumbo: neem de helling omlaag aan het einde van de minigolfbaan of omhoog tussen Na Und en Wunderbar.",
+    "Við erum í horni Yumbo: farðu niður rampinn við enda minigolfvallarins eða upp rampinn milli Na Und og Wunderbar.",
+    "Du finner oss i hjørnet av Yumbo: gå ned rampen ved enden av minigolfbanen eller opp rampen mellom Na Und og Wunderbar.",
+    "Du hittar oss i hörnet av Yumbo: gå nerför rampen vid slutet av minigolfbanan eller uppför rampen mellan Na Und och Wunderbar."
+  ],
+  [
+    "Queenie’s weekly opening hours poster",
+    "Cartel del horario semanal de Queenie’s",
+    "Plakat zu den Wochenöffnungszeiten von Queenie’s",
+    "Affiche des horaires de la semaine de Queenie’s",
+    "Poster met de openingstijden van Queenie’s voor deze week",
+    "Veggspjald með opnunartíma Queenie’s þessa viku",
+    "Plakat med ukens åpningstider på Queenie’s",
+    "Affisch med veckans öppettider på Queenie’s"
+  ]
+];
+for (const [source, ...values] of weeklyHoursCopy) {
+  siteLanguages.slice(1).forEach((language, i) => { translations[language][source] = values[i]; });
+}
+document.querySelectorAll("[data-expires]").forEach(notice => {
+  if (Date.now() >= Date.parse(notice.dataset.expires)) notice.hidden = true;
+});
 const originalTitle = document.title;
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const originalDescription = descriptionMeta?.getAttribute('content') || '';
