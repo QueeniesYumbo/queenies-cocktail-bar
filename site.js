@@ -632,6 +632,50 @@ for (const [language, copy] of Object.entries({
   const [source, ...values] = ["Closed on Wednesdays from 9 December 2026", "Cerrado los miércoles a partir del 9 de diciembre de 2026", "Ab Mittwoch, 9. Dezember 2026, mittwochs geschlossen", "Fermé le mercredi à partir du 9 décembre 2026", "Vanaf 9 december 2026 op woensdag gesloten", "Lokað á miðvikudögum frá 9. desember 2026", "Stengt på onsdager fra 9. desember 2026", "Stängt på onsdagar från 9 december 2026"];
   siteLanguages.slice(1).forEach((language, i) => { translations[language][source] = values[i]; });
 }
+for (const [source, ...values] of [
+  [
+    "Solo & Social Sundays",
+    "Domingos Solo & Social",
+    "Solo & Social am Sonntag",
+    "Dimanches Solo & Social",
+    "Solo & Social op zondag",
+    "Solo & Social á sunnudögum",
+    "Solo & Social på søndager",
+    "Solo & Social på söndagar"
+  ],
+  [
+    "Every Sunday · 7pm–11pm",
+    "Todos los domingos · 19:00–23:00",
+    "Jeden Sonntag · 19–23 Uhr",
+    "Tous les dimanches · 19 h–23 h",
+    "Elke zondag · 19.00–23.00 uur",
+    "Alla sunnudaga · kl. 19–23",
+    "Hver søndag · kl. 19–23",
+    "Varje söndag · kl. 19–23"
+  ],
+  [
+    "The bar opens at 6pm and stays open until midnight.",
+    "El bar abre a las 18:00 y cierra a medianoche.",
+    "Die Bar öffnet um 18 Uhr und bleibt bis Mitternacht geöffnet.",
+    "Le bar ouvre à 18 h et reste ouvert jusqu’à minuit.",
+    "De bar opent om 18.00 uur en blijft open tot middernacht.",
+    "Barinn opnar kl. 18 og er opinn til miðnættis.",
+    "Baren åpner kl. 18 og holder åpent til midnatt.",
+    "Baren öppnar kl. 18 och håller öppet till midnatt."
+  ],
+  [
+    "Come alone or with company, meet new people, and stay as long as you like. Enjoy nibbles, games and conversation. Everyone is welcome, regardless of relationship status, age, gender or sexuality.",
+    "Ven por tu cuenta o en compañía, conoce gente nueva y quédate el tiempo que quieras. Habrá picoteo, juegos y conversación. Todo el mundo es bienvenido, sea cual sea su situación sentimental, edad, género u orientación sexual.",
+    "Komm allein oder in Begleitung, lerne neue Leute kennen und bleib, solange du möchtest. Freu dich auf Snacks, Spiele und Gespräche. Alle sind willkommen, unabhängig von Beziehungsstatus, Alter, Geschlecht oder sexueller Orientierung.",
+    "Venez en solo ou en compagnie, rencontrez de nouvelles personnes et restez aussi longtemps que vous le souhaitez. Au programme : grignotages, jeux et discussions. Tout le monde est bienvenu, quels que soient votre situation amoureuse, votre âge, votre genre ou votre orientation sexuelle.",
+    "Kom alleen of samen, ontmoet nieuwe mensen en blijf zo lang als je wilt. Geniet van hapjes, spelletjes en gesprekken. Iedereen is welkom, ongeacht relatiestatus, leeftijd, gender of seksuele geaardheid.",
+    "Komdu á eigin vegum eða með öðrum, kynnstu nýju fólki og vertu eins lengi og þú vilt. Léttar veitingar, leikir og spjall. Öll eru velkomin, óháð sambandsstöðu, aldri, kyni eða kynhneigð.",
+    "Kom alene eller sammen med andre, møt nye mennesker og bli så lenge du vil. Nyt snacks, spill og hyggelige samtaler. Alle er velkomne, uansett sivilstatus, alder, kjønn eller seksuell orientering.",
+    "Kom själv eller tillsammans med andra, träffa nya människor och stanna så länge du vill. Njut av tilltugg, spel och samtal. Alla är välkomna, oavsett relationsstatus, ålder, kön eller sexuell läggning."
+  ]
+]) {
+  siteLanguages.slice(1).forEach((language, i) => { translations[language][source] = values[i]; });
+}
 const originalTitle = document.title;
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const originalDescription = descriptionMeta?.getAttribute('content') || '';
