@@ -550,36 +550,9 @@ for (const [source, ...values] of [
     "Kommende arrangementer",
     "Kommande evenemang"
   ],
-  [
-    "Kylie & Madonna Night",
-    "Noche de Kylie y Madonna",
-    "Kylie & Madonna Abend",
-    "Soirée Kylie et Madonna",
-    "Kylie & Madonna-avond",
-    "Kylie og Madonna kvöld",
-    "Kylie og Madonna-kveld",
-    "Kylie och Madonna-kväll"
-  ],
-  [
-    "Thursday 3 December 2026 · 6pm–midnight",
-    "Jueves 3 de diciembre de 2026 · 18:00–medianoche",
-    "Donnerstag, 3. Dezember 2026 · 18 Uhr bis Mitternacht",
-    "Jeudi 3 décembre 2026 · 18 h à minuit",
-    "Donderdag 3 december 2026 · 18.00 uur tot middernacht",
-    "Fimmtudagur 3. desember 2026 · kl. 18 til miðnættis",
-    "Torsdag 3. desember 2026 · kl. 18 til midnatt",
-    "Torsdag 3 december 2026 · kl. 18 till midnatt"
-  ],
-  [
-    "A tribute night with iconic hits, music videos and themed cocktails.",
-    "Noche tributo con grandes éxitos, videoclips y cócteles temáticos.",
-    "Ein Tribute-Abend mit großen Hits, Musikvideos und passenden Cocktails.",
-    "Une soirée hommage avec des tubes, des clips et des cocktails à thème.",
-    "Een tributeavond met grote hits, videoclips en themacocktails.",
-    "Heiðurskvöld með þekktum smellum, tónlistarmyndböndum og þemakokteilum.",
-    "En hyllestkveld med store hits, musikkvideoer og temacocktailer.",
-    "En hyllningskväll med stora hits, musikvideor och temacocktails."
-  ],
+  ["Steps & ABBA Theme Night", "Noche temática de Steps y ABBA", "Steps & ABBA Themenabend", "Soirée à thème Steps et ABBA", "Steps & ABBA-thema-avond", "Steps og ABBA þemakvöld", "Steps og ABBA-temakveld", "Steps och ABBA-temakväll"],
+  ["Thursday 10 December 2026 · 6pm–midnight", "Jueves 10 de diciembre de 2026 · 18:00–medianoche", "Donnerstag, 10. Dezember 2026 · 18 Uhr bis Mitternacht", "Jeudi 10 décembre 2026 · 18 h à minuit", "Donderdag 10 december 2026 · 18.00 uur tot middernacht", "Fimmtudagur 10. desember 2026 · kl. 18 til miðnættis", "Torsdag 10. desember 2026 · kl. 18 til midnatt", "Torsdag 10 december 2026 · kl. 18 till midnatt"],
+  ["A night of Steps and ABBA hits on the upper floor of the Yumbo Centre.", "Una noche de éxitos de Steps y ABBA en la planta alta del Centro Yumbo.", "Ein Abend mit Hits von Steps und ABBA im Obergeschoss des Yumbo Centre.", "Une soirée avec les tubes de Steps et d’ABBA à l’étage supérieur du centre Yumbo.", "Een avond met hits van Steps en ABBA op de bovenverdieping van het Yumbo Centre.", "Kvöld með smellum frá Steps og ABBA á efri hæð Yumbo Centre.", "En kveld med hits fra Steps og ABBA i øverste etasje på Yumbo Centre.", "En kväll med hits från Steps och ABBA på övre våningen i Yumbo Centre."],
   [
     "Ultimate Quiz Evening",
     "Gran noche de concurso",
@@ -654,6 +627,10 @@ for (const [language, copy] of Object.entries({
 })) {
   translations[language]['Thoughtful cocktails, relaxed service and entertainment that brings people together.'] = copy[0];
   if (copy[1]) translations[language]['What’s on'] = copy[1];
+}
+{
+  const [source, ...values] = ["Closed on Wednesdays from 9 December 2026", "Cerrado los miércoles a partir del 9 de diciembre de 2026", "Ab Mittwoch, 9. Dezember 2026, mittwochs geschlossen", "Fermé le mercredi à partir du 9 décembre 2026", "Vanaf 9 december 2026 op woensdag gesloten", "Lokað á miðvikudögum frá 9. desember 2026", "Stengt på onsdager fra 9. desember 2026", "Stängt på onsdagar från 9 december 2026"];
+  siteLanguages.slice(1).forEach((language, i) => { translations[language][source] = values[i]; });
 }
 const originalTitle = document.title;
 const descriptionMeta = document.querySelector('meta[name="description"]');
