@@ -482,6 +482,7 @@ nordicLanguages.forEach((lang, i) => {
   translations[lang] = Object.fromEntries(nordicSite.map(([source,...values]) => [source,values[i].trim()]));
 });
 const weeklyHoursCopy = [
+  ["Thursday to Tuesday, 6pm to midnight","De jueves a martes, de 18:00 a medianoche","Donnerstag bis Dienstag, 18 Uhr bis Mitternacht","Du jeudi au mardi, de 18 h à minuit","Donderdag t/m dinsdag, van 18.00 uur tot middernacht","Fimmtudaga til þriðjudaga, frá kl. 18 til miðnættis","Torsdag til tirsdag, fra kl. 18 til midnatt","Torsdag till tisdag, från kl. 18 till midnatt"],
   [
     "Opening hours",
     "Horario",
